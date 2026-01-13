@@ -1,0 +1,155 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.example",
+    "module": "thymeleaf_lib",
+    "version": "1.0-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.0.0"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.springframework.data",
+          "module": "spring-data-jpa"
+        },
+        {
+          "group": "jakarta.persistence",
+          "module": "jakarta.persistence-api"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "thymeleaf_lib-1.0-SNAPSHOT-plain.jar",
+          "url": "thymeleaf_lib-1.0-SNAPSHOT-plain.jar",
+          "size": 6823,
+          "sha512": "bb58f708e239fd1a43fc6ec155f7db19a2dba3bdfa8cc57fd041583630fc240889cdad56852e5128f85a33568557cdb164c0b7286a8444657657558521a81592",
+          "sha256": "072eac3512d032540ffd5aeedb18223da3f617015d920afeefa9bd65d3c55050",
+          "sha1": "98e062468515aecbf5ee6bf332e48e9e25c55b1d",
+          "md5": "6c0efb541e0e4018aca023b0036afbe6"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 21,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect"
+        },
+        {
+          "group": "com.h2database",
+          "module": "h2"
+        },
+        {
+          "group": "org.springframework.data",
+          "module": "spring-data-jpa"
+        },
+        {
+          "group": "jakarta.persistence",
+          "module": "jakarta.persistence-api"
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "dependencyConstraints": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-reflect",
+          "version": {
+            "requires": "2.2.21"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "thymeleaf_lib-1.0-SNAPSHOT-plain.jar",
+          "url": "thymeleaf_lib-1.0-SNAPSHOT-plain.jar",
+          "size": 6823,
+          "sha512": "bb58f708e239fd1a43fc6ec155f7db19a2dba3bdfa8cc57fd041583630fc240889cdad56852e5128f85a33568557cdb164c0b7286a8444657657558521a81592",
+          "sha256": "072eac3512d032540ffd5aeedb18223da3f617015d920afeefa9bd65d3c55050",
+          "sha1": "98e062468515aecbf5ee6bf332e48e9e25c55b1d",
+          "md5": "6c0efb541e0e4018aca023b0036afbe6"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "thymeleaf_lib-1.0-SNAPSHOT-sources.jar",
+          "url": "thymeleaf_lib-1.0-SNAPSHOT-sources.jar",
+          "size": 3054,
+          "sha512": "30e83b2e7084d992a44516c98dfa501757044f66e70d8b6db0801ba76fb74eb039d198b29bc4633099f9c60eeb915adf6b42f41b6b5d51f50ae85a2b63716962",
+          "sha256": "b946a6109dcae1e09a179e4df4d1f3ccab90a8ca9436445a2d106402250b71ac",
+          "sha1": "948291090f276d2f5bf570b15c03461f14e3529e",
+          "md5": "e616e6b860ded0243b65f0ba0a4a7bef"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "thymeleaf_lib-1.0-SNAPSHOT-javadoc.jar",
+          "url": "thymeleaf_lib-1.0-SNAPSHOT-javadoc.jar",
+          "size": 261,
+          "sha512": "1487e5a20c9e4d74f298e07c42e96a61be11b7a768c3fbc199ee138cd68e1fc2267d1cfe3f11f288acc05df755315344d052cc5f6f751f126ab4fe1caa5125ea",
+          "sha256": "c6deada2fac53b8ea6523dbda77597b128006674616f140f04df23264c6d1aa3",
+          "sha1": "2ad14aed781c4a73ed4dbb421966d408a0a06686",
+          "md5": "f43436d6bec321290f6af228ad602604"
+        }
+      ]
+    }
+  ]
+}

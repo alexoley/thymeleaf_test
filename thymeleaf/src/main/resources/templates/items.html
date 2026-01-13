@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Items Management</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css"
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+
+<body class="bg-gray-50">
+<!-- Header Fragment -->
+<div th:replace="fragments/header :: header"></div>
+
+<!-- Main Content -->
+<div class="container mx-auto max-w-6xl px-4 py-8">
+
+  <!-- Page Title -->
+  <h1 class="text-4xl font-bold text-center text-gray-800 mb-8">Items Management</h1>
+
+  <!-- Success/Error Message -->
+  <div th:if="${message != null}"
+       class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6 rounded-lg shadow-md relative"
+       role="alert"
+       id="alertMessage">
+    <p class="font-medium">[[${message}]]</p>
+    <button type="button"
+            class="absolute top-0 right-0 mt-3 mr-4 text-green-700 hover:text-green-900"
+            onclick="document.getElementById('alertMessage').remove()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <!-- Search and Filter Section -->
+  <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+    <form th:action="@{/items}" method="get">
+      <div class="flex flex-col md:flex-row gap-4">
+        <!-- Search Input -->
+        <div class="flex-1">
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+              <i class="fas fa-search text-gray-400"></i>
+            </div>
+            <input id="keyword"
+                   type="search"
+                   name="keyword"
+                   th:value="${keyword}"
+                   class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                   placeholder="Search items by name...">
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-2">
+          <button type="submit"
+                  class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">
+            <i class="fas fa-search mr-2"></i>Search
+          </button>
+          <button id="btnClear"
+                  type="button"
+                  class="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition duration-200 shadow-md">
+            <i class="fas fa-times mr-2"></i>Clear
+          </button>
+          <a href="/items/new"
+             class="px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition duration-200 shadow-md inline-flex items-center">
+            <i class="fas fa-plus mr-2"></i>Add New
+          </a>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <!-- Items Table -->
+  <div th:if="${items != null && items.size() > 0}">
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-gray-200">
+          <thead class="bg-gray-100">
+          <tr>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+              ID
+            </th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+              Name
+            </th>
+            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-700 uppercase tracking-wider">
+              Price
+            </th>
+            <th scope="col" class="px-6 py-3 text-center text-xs font-medium text-gray-700 uppercase tracking-wider">
+              Actions
+            </th>
+          </tr>
+          </thead>
+          <tbody class="bg-white divide-y divide-gray-200">
+          <tr th:each="item : ${items}" class="hover:bg-gray-50 transition duration-150">
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+              [[${item.id}]]
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">
+              [[${item.name}]]
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-green-600">
+              $[[${#numbers.formatDecimal(item.price, 1, 2)}]]
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+              <div class="flex justify-center gap-3">
+                <!-- Edit Button -->
+                <a th:href="@{'/items/' + ${item.id}}"
+                   title="Edit this item"
+                   class="text-blue-600 hover:text-blue-900 transition duration-200">
+                  <i class="far fa-edit text-lg"></i>
+                </a>
+
+                <!-- Delete Button -->
+                <a th:href="@{'/items/delete/' + ${item.id}}"
+                   th:attr="data-item-name=${item.name}"
+                   title="Delete this item"
+                   class="text-red-600 hover:text-red-900 transition duration-200 btn-delete cursor-pointer">
+                  <i class="far fa-trash-alt text-lg"></i>
+                </a>
+              </div>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Item Count -->
+    <p class="text-gray-600 text-sm mt-4 text-center">
+      Showing <strong class="text-gray-900">[[${items.size()}]]</strong> item(s)
+    </p>
+  </div>
+
+  <!-- No Items Message -->
+  <div th:unless="${items != null && items.size() > 0}"
+       class="bg-white rounded-lg shadow-md p-12 text-center">
+    <div class="mb-6">
+      <i class="fas fa-box-open text-6xl text-gray-300"></i>
+    </div>
+    <h3 class="text-2xl font-semibold text-gray-700 mb-4">No items found!</h3>
+    <p class="text-gray-500 mb-6">Start by adding your first item</p>
+    <a href="/items/new"
+       class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition duration-200 shadow-md">
+      <i class="fas fa-plus mr-2"></i>Add Your First Item
+    </a>
+  </div>
+
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div id="confirmModal" class="hidden fixed inset-0 bg-gray-900 bg-opacity-50 overflow-y-auto h-full w-full z-50">
+  <div class="relative top-20 mx-auto p-5 border w-96 shadow-lg rounded-lg bg-white">
+    <!-- Modal Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-semibold text-gray-900">
+        <i class="fas fa-exclamation-triangle text-red-600 mr-2"></i>Delete Confirmation
+      </h3>
+      <button type="button"
+              class="text-gray-400 hover:text-gray-600"
+              onclick="closeModal()">
+        <i class="fas fa-times text-xl"></i>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="mb-6 text-center">
+      <i class="fas fa-trash-alt text-5xl text-red-600 mb-4"></i>
+      <p id="confirmText" class="text-gray-700 text-lg mb-2"></p>
+      <p class="text-sm text-gray-500">This action cannot be undone.</p>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="flex justify-end gap-3">
+      <button type="button"
+              class="px-4 py-2 bg-gray-300 text-gray-800 rounded-lg hover:bg-gray-400 transition duration-200"
+              onclick="closeModal()">
+        <i class="fas fa-times mr-2"></i>Cancel
+      </button>
+      <a id="yesBtn"
+         class="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition duration-200">
+        <i class="fas fa-check mr-2"></i>Yes, Delete
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Custom JavaScript -->
+<script>
+  // Delete confirmation
+  document.querySelectorAll('.btn-delete').forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      const itemName = this.dataset.itemName;
+      const deleteUrl = this.getAttribute('href');
+
+      document.getElementById('yesBtn').setAttribute('href', deleteUrl);
+      document.getElementById('confirmText').innerHTML =
+        `Do you want to delete the Item <strong>${itemName}</strong>?`;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    });
+  });
+
+  // Clear search
+  document.getElementById('btnClear').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('keyword').value = '';
+    window.location.href = '[[@{/items}]]';
+  });
+
+  // Close modal function
+  function closeModal() {
+    document.getElementById('confirmModal').classList.add('hidden');
+  }
+
+  // Auto-hide success message
+  setTimeout(function() {
+    const alert = document.getElementById('alertMessage');
+    if (alert) {
+      alert.style.transition = 'opacity 0.5s';
+      alert.style.opacity = '0';
+      setTimeout(() => alert.remove(), 500);
+    }
+  }, 5000);
+
+  // Close modal on outside click
+  document.getElementById('confirmModal').addEventListener('click', function(e) {
+    if (e.target === this) {
+      closeModal();
+    }
+  });
+</script>
+
+</body>
+</html>
