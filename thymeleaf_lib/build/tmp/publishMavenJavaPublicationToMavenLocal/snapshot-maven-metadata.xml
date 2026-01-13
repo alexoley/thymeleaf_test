@@ -3,38 +3,38 @@
   <groupId>com.example</groupId>
   <artifactId>thymeleaf_lib</artifactId>
   <versioning>
-    <lastUpdated>20260113083448</lastUpdated>
+    <lastUpdated>20260113090826</lastUpdated>
     <snapshot>
       <localCopy>true</localCopy>
     </snapshot>
     <snapshotVersions>
       <snapshotVersion>
-        <classifier>plain</classifier>
-        <extension>jar</extension>
+        <extension>module</extension>
         <value>1.0-SNAPSHOT</value>
-        <updated>20260113083448</updated>
-      </snapshotVersion>
-      <snapshotVersion>
-        <classifier>javadoc</classifier>
-        <extension>jar</extension>
-        <value>1.0-SNAPSHOT</value>
-        <updated>20260113083448</updated>
+        <updated>20260113090826</updated>
       </snapshotVersion>
       <snapshotVersion>
         <classifier>sources</classifier>
         <extension>jar</extension>
         <value>1.0-SNAPSHOT</value>
-        <updated>20260113083448</updated>
+        <updated>20260113090826</updated>
+      </snapshotVersion>
+      <snapshotVersion>
+        <classifier>javadoc</classifier>
+        <extension>jar</extension>
+        <value>1.0-SNAPSHOT</value>
+        <updated>20260113090826</updated>
+      </snapshotVersion>
+      <snapshotVersion>
+        <classifier>plain</classifier>
+        <extension>jar</extension>
+        <value>1.0-SNAPSHOT</value>
+        <updated>20260113090826</updated>
       </snapshotVersion>
       <snapshotVersion>
         <extension>pom</extension>
         <value>1.0-SNAPSHOT</value>
-        <updated>20260113083448</updated>
-      </snapshotVersion>
-      <snapshotVersion>
-        <extension>module</extension>
-        <value>1.0-SNAPSHOT</value>
-        <updated>20260113083448</updated>
+        <updated>20260113090826</updated>
       </snapshotVersion>
     </snapshotVersions>
   </versioning>

@@ -5,6 +5,9 @@
       <module name="thymeleaf" options="-parameters" />
       <module name="thymeleaf.main" options="-parameters" />
       <module name="thymeleaf.test" options="-parameters" />
+      <module name="thymeleaf_lib" options="-parameters" />
+      <module name="thymeleaf_lib.main" options="-parameters" />
+      <module name="thymeleaf_lib.test" options="-parameters" />
     </option>
   </component>
 </project>
