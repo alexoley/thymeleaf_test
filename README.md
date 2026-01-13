@@ -49,20 +49,17 @@ Before you begin, ensure you have the following installed:
 1. **Clone the repository**
 ```bash
 git clone git@github.com:alexoley/thymeleaf_test.git
-cd thymeleaf_test
 ```
 
 2. **Build the project**
 ```bash
-cd thymeleaf_lib
-./gradlew clean build publishToMavenLocal
-cd ../thymeleaf
+cd thymeleaf_test
 ./gradlew clean build
 ```
 
 3. **Run the application**
 ```bash
-./gradlew bootRun
+./gradlew :thymeleaf:bootRun
 ```
 
 4. **Access the application**

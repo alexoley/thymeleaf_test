@@ -48,3 +48,11 @@ java {
     withSourcesJar()
     withJavadocJar()
 }
+
+tasks.bootJar {
+    enabled = false
+}
+
+tasks.jar {
+    enabled = true
+}
