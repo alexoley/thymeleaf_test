@@ -9,11 +9,11 @@ A modern, full-stack web application built with Spring Boot, Kotlin, Thymeleaf, 
 
 ## 📋 Table of Contents
 
-- [Technologies](#technologies)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Running the Application](#running-the-application)
-- [Screenshots](#screenshots)
+- [🛠 Technologies](#-technologies)
+- [📋 Prerequisites](#-prerequisites)
+- [🚀 Installation](#-installation)
+- [🏃 Running the Application](#-running-the-application)
+- [📸 Screenshots](#-screenshots)
 
 ## 🛠 Technologies
 
@@ -40,7 +40,7 @@ A modern, full-stack web application built with Spring Boot, Kotlin, Thymeleaf, 
 Before you begin, ensure you have the following installed:
 
 - **Java 21** or higher ([Download](https://adoptium.net/))
-- **Gradle 8.x** or higher (or use included wrapper)
+- **Gradle 9.x** or higher (or use included wrapper)
 - **Git** ([Download](https://git-scm.com/downloads))
 - **IDE** (IntelliJ IDEA recommended)
 
